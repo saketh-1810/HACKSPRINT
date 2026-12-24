@@ -1,0 +1,13 @@
+{
+  "seq": 104,
+  "wavelength_nm": 470,
+  "commanded_hz": 40,
+  "commanded_duty": 0.6,
+  "measured_hz": 39.4,
+  "rise_ms": 1.8,
+  "fall_ms": 2.4,
+  "jitter_ms": 0.35,
+  "adc_peak_norm": 0.87,
+  "matrix_hex_8x8": ["18", "3C", "66", "66", "7E", "66", "66", "66"],
+  "label": "470 nm ChR2 LED pulse (sealed chamber photodiode fixture)"
+}

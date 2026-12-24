@@ -1,0 +1,13 @@
+{
+  "seq": 520,
+  "wavelength_nm": 470,
+  "commanded_hz": 80,
+  "commanded_duty": 0.5,
+  "measured_hz": 71.2,
+  "rise_ms": 3.4,
+  "fall_ms": 4.8,
+  "jitter_ms": 1.15,
+  "adc_peak_norm": 0.62,
+  "matrix_hex_8x8": ["18", "3C", "66", "66", "7E", "66", "66", "66"],
+  "label": "80 Hz high-frequency roll-off fixture (visible LED droop, rise/fall smearing, jitter)"
+}

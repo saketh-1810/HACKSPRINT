@@ -1,0 +1,13 @@
+{
+  "seq": 415,
+  "wavelength_nm": 660,
+  "commanded_hz": 20,
+  "commanded_duty": 0.5,
+  "measured_hz": 19.9,
+  "rise_ms": 1.6,
+  "fall_ms": 2.0,
+  "jitter_ms": 0.22,
+  "adc_peak_norm": 0.89,
+  "matrix_hex_8x8": ["00", "00", "00", "00", "00", "00", "00", "00"],
+  "label": "660 nm off-peak flatline fixture (strong LED output, negligible ChR2/ChrimsonR gating)"
+}

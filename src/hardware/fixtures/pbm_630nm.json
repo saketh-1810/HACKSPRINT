@@ -1,0 +1,13 @@
+{
+  "seq": 312,
+  "wavelength_nm": 630,
+  "commanded_hz": 10,
+  "commanded_duty": 0.5,
+  "measured_hz": 10.0,
+  "rise_ms": 1.4,
+  "fall_ms": 1.7,
+  "jitter_ms": 0.18,
+  "adc_peak_norm": 0.94,
+  "matrix_hex_8x8": ["00", "00", "00", "00", "00", "00", "00", "00"],
+  "label": "630 nm PBM reference pulse (optical pulse present; non-gating in opsin model)"
+}

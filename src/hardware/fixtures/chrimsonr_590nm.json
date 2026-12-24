@@ -1,0 +1,13 @@
+{
+  "seq": 208,
+  "wavelength_nm": 590,
+  "commanded_hz": 20,
+  "commanded_duty": 0.5,
+  "measured_hz": 19.8,
+  "rise_ms": 2.1,
+  "fall_ms": 2.9,
+  "jitter_ms": 0.28,
+  "adc_peak_norm": 0.91,
+  "matrix_hex_8x8": ["18", "3C", "66", "66", "7E", "66", "66", "66"],
+  "label": "590 nm ChrimsonR amber pulse (sealed chamber photodiode fixture)"
+}
