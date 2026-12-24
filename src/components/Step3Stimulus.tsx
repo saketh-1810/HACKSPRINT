@@ -41,7 +41,7 @@ export function Step3Stimulus({
         <h2>Step 3 — Light Color &amp; Flashing Controls</h2>
         <p>
           Choose the light color (wavelength), how fast it flashes, how long each flash stays on,
-          and how bright it is. Watch both charts update live.
+          and how bright it is.
         </p>
       </div>
 

@@ -200,12 +200,6 @@ export default function App() {
   };
 
   const stepIndex = STEPS.findIndex((s) => s.id === activeStep);
-  const modeLabel =
-    config.hardwareMode === 'simulated'
-      ? 'Simulation Only'
-      : config.hardwareMode === 'recorded_hil'
-        ? 'Saved Samples'
-        : 'Live USB';
 
   return (
     <div className="ov-shell">
@@ -225,9 +219,7 @@ export default function App() {
               · Light Color:{' '}
               <span className="ov-mono" style={{ color: 'var(--ov-text)' }}>
                 {config.stimulus.wavelength_nm} nm
-              </span>{' '}
-              · Mode:{' '}
-              <span style={{ color: 'var(--ov-text)' }}>{modeLabel}</span>
+              </span>
             </p>
           </div>
 

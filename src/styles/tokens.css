@@ -72,8 +72,8 @@ body {
   background-attachment: fixed;
   color: var(--ov-text);
   font-family: var(--ov-font-sans);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -112,7 +112,7 @@ body {
 .ov-header h1 {
   margin: 0;
   font-family: var(--ov-font-display);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.45rem);
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.5px;
@@ -121,7 +121,7 @@ body {
 
 .ov-status-line {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.96rem;
   color: var(--ov-text-muted);
 }
 
@@ -132,7 +132,7 @@ body {
 
 .ov-muted {
   color: var(--ov-text-muted);
-  font-size: 0.9rem;
+  font-size: 0.96rem;
 }
 
 .ov-text-primary {
@@ -178,7 +178,7 @@ body {
   color: var(--ov-text-muted);
   cursor: pointer;
   font-family: var(--ov-font-sans);
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   font-weight: 600;
   letter-spacing: 0.1px;
   transition: background var(--ov-transition), color var(--ov-transition);
@@ -215,7 +215,7 @@ body {
 .ov-section-head h2 {
   margin: 0;
   font-family: var(--ov-font-display);
-  font-size: 1.5rem;
+  font-size: 1.62rem;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.2px;
@@ -226,7 +226,7 @@ body {
   margin: 0;
   max-width: 65ch;
   color: var(--ov-text-muted);
-  font-size: 0.92rem;
+  font-size: 0.98rem;
 }
 
 .ov-panel {
@@ -238,7 +238,7 @@ body {
 .ov-panel h3 {
   margin: 0;
   font-family: var(--ov-font-display);
-  font-size: 1.125rem;
+  font-size: 1.22rem;
   font-weight: 600;
   color: var(--ov-text);
 }
@@ -349,7 +349,7 @@ body {
 }
 
 .ov-kpi-label {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--ov-text-muted);
 }
@@ -357,7 +357,7 @@ body {
 .ov-kpi-value {
   font-family: var(--ov-font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--ov-text);
 }
@@ -370,7 +370,7 @@ body {
 }
 
 .ov-field label {
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ov-text-muted);
 }
@@ -381,7 +381,7 @@ body {
   background: var(--ov-surface-low);
   color: var(--ov-text);
   font-family: var(--ov-font-sans);
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   padding: 8px 12px;
   outline: none;
   transition: border-color var(--ov-transition);
@@ -444,13 +444,13 @@ input[type='range'] {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 
 .ov-table th {
   padding: 6px 4px;
   font-weight: 500;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--ov-text-muted);
 }
 
@@ -478,7 +478,7 @@ input[type='range'] {
   color: var(--ov-text);
   cursor: pointer;
   font-family: var(--ov-font-sans);
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: 0.1px;
   transition: background var(--ov-transition), border-color var(--ov-transition), color var(--ov-transition);
@@ -486,7 +486,7 @@ input[type='range'] {
 
 .ov-btn--sm {
   padding: 5px 12px;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--ov-text-muted);
 }
 

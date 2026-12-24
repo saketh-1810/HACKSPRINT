@@ -168,7 +168,6 @@ export function Step2Construct({ construct, summary, onChange }: Step2ConstructP
         <div className="ov-stack-md">
           <GridHeatmap
             title={`Estimated Cell Coverage (${construct.gridSize}×${construct.gridSize})`}
-            subtitle="Simulated map (brighter = stronger coverage)"
             grid={summary.expressionMap}
             maxValue={1}
             cellSize={construct.gridSize <= 8 ? 36 : 22}
