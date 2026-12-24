@@ -7,7 +7,7 @@
 :root {
   /* Fonts */
   --ov-font-display: 'Wix Madefor Display', system-ui, -apple-system, sans-serif;
-  --ov-font-sans: 'Instrument Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --ov-font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   --ov-font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Background gradient (editable via Layout & Theme drawer) */
