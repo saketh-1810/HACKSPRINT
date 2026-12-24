@@ -134,11 +134,36 @@ export default function App() {
   };
 
   const handleChangeMode = (hardwareMode: HardwareMode) => {
-    setConfig((prev) => ({ ...prev, hardwareMode }));
+    setConfig((prev) => {
+      if (hardwareMode === 'recorded_hil') {
+        const pkt = getFixtureById(prev.selectedFixtureId ?? 'chr2_470nm').packet;
+        return {
+          ...prev,
+          hardwareMode,
+          stimulus: {
+            ...prev.stimulus,
+            wavelength_nm: pkt.wavelength_nm,
+            frequency_hz: pkt.commanded_hz,
+            duty_cycle: pkt.commanded_duty,
+          },
+        };
+      }
+      return { ...prev, hardwareMode };
+    });
   };
 
   const handleSelectFixture = (fixtureId: string) => {
-    setConfig((prev) => ({ ...prev, selectedFixtureId: fixtureId }));
+    const pkt = getFixtureById(fixtureId).packet;
+    setConfig((prev) => ({
+      ...prev,
+      selectedFixtureId: fixtureId,
+      stimulus: {
+        ...prev.stimulus,
+        wavelength_nm: pkt.wavelength_nm,
+        frequency_hz: pkt.commanded_hz,
+        duty_cycle: pkt.commanded_duty,
+      },
+    }));
   };
 
   const handleSelectPreset = (pattern: 'A' | 'E' | 'T') => {

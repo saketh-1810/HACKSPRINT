@@ -112,7 +112,7 @@ export function Step7HilBridge({
               >
                 {HIL_FIXTURES.map((f) => (
                   <option key={f.id} value={f.id}>
-                    {f.title} ({f.packet.commanded_hz} flashes/sec)
+                    {f.title.includes('Hz') ? f.title : `${f.title} (${f.packet.commanded_hz} flashes/sec)`}
                   </option>
                 ))}
               </select>
