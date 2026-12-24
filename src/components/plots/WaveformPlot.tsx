@@ -23,13 +23,13 @@ export function WaveformPlot({
   series,
   yMin,
   yMax,
-  width = 640,
-  height = 170,
+  width = 860,
+  height = 150,
 }: WaveformPlotProps) {
-  const padL = 52;
+  const padL = 54;
   const padR = 14;
-  const padT = 24;
-  const padB = 28;
+  const padT = 22;
+  const padB = 24;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
 
@@ -58,8 +58,7 @@ export function WaveformPlot({
   const xOf = (t: number) => padL + ((t - tMin) / tSpan) * plotW;
   const yOf = (v: number) => padT + (1 - (v - vMin) / vSpan) * plotH;
 
-  // Downsample gently if there are many points for crisp, lightweight SVG
-  const stride = Math.max(1, Math.floor(timeMs.length / 400));
+  const stride = Math.max(1, Math.floor(timeMs.length / 420));
 
   const buildPath = (vals: number[]) => {
     const parts: string[] = [];
@@ -71,15 +70,22 @@ export function WaveformPlot({
 
   return (
     <div className="ov-svg-wrap">
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
-        <text x={padL} y={14} fontSize={11} fontWeight={600} fill="#222">
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label={title}
+        style={{ width: '100%' }}
+      >
+        <text x={padL} y={13} fontSize={11} fontWeight={500} fill="#BDC8D1" fontFamily="Instrument Sans, sans-serif">
           {title} ({yUnit})
         </text>
 
         {/* Legend */}
-        <g transform={`translate(${width - padR - series.length * 115}, 14)`}>
+        <g transform={`translate(${width - padR - series.length * 112}, 13)`}>
           {series.map((s, idx) => (
-            <g key={s.label} transform={`translate(${idx * 115}, 0)`}>
+            <g key={s.label} transform={`translate(${idx * 112}, 0)`}>
               <line
                 x1={0}
                 y1={-4}
@@ -89,7 +95,7 @@ export function WaveformPlot({
                 strokeWidth={2}
                 strokeDasharray={s.dashed ? '4 2' : undefined}
               />
-              <text x={18} y={0} fontSize={10} fill="#333">
+              <text x={18} y={0} fontSize={10} fill="#E1E2E8" fontFamily="Source Code Pro, monospace">
                 {s.label}
               </text>
             </g>
@@ -97,26 +103,26 @@ export function WaveformPlot({
         </g>
 
         {/* Axes */}
-        <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#666" strokeWidth={1} />
-        <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#666" strokeWidth={1} />
+        <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#333C6B" strokeWidth={1} />
+        <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#333C6B" strokeWidth={1} />
 
         {/* Y labels */}
-        <text x={padL - 6} y={padT + 4} fontSize={10} textAnchor="end" fill="#444">
+        <text x={padL - 8} y={padT + 4} fontSize={10} textAnchor="end" fill="#87929A" fontFamily="Source Code Pro, monospace">
           {vMax.toFixed(1)}
         </text>
-        <text x={padL - 6} y={padT + plotH / 2 + 4} fontSize={10} textAnchor="end" fill="#444">
+        <text x={padL - 8} y={padT + plotH / 2 + 4} fontSize={10} textAnchor="end" fill="#87929A" fontFamily="Source Code Pro, monospace">
           {((vMin + vMax) / 2).toFixed(1)}
         </text>
-        <text x={padL - 6} y={padT + plotH + 4} fontSize={10} textAnchor="end" fill="#444">
+        <text x={padL - 8} y={padT + plotH + 4} fontSize={10} textAnchor="end" fill="#87929A" fontFamily="Source Code Pro, monospace">
           {vMin.toFixed(1)}
         </text>
 
         {/* X labels */}
-        <text x={padL} y={height - 6} fontSize={10} fill="#444">{tMin.toFixed(0)} ms</text>
-        <text x={padL + plotW / 2} y={height - 6} fontSize={10} textAnchor="middle" fill="#444">
+        <text x={padL} y={height - 6} fontSize={10} fill="#87929A" fontFamily="Source Code Pro, monospace">{tMin.toFixed(0)} ms</text>
+        <text x={padL + plotW / 2} y={height - 6} fontSize={10} textAnchor="middle" fill="#87929A" fontFamily="Source Code Pro, monospace">
           {((tMin + tMax) / 2).toFixed(0)} ms
         </text>
-        <text x={padL + plotW} y={height - 6} fontSize={10} textAnchor="end" fill="#444">
+        <text x={padL + plotW} y={height - 6} fontSize={10} textAnchor="end" fill="#87929A" fontFamily="Source Code Pro, monospace">
           {tMax.toFixed(0)} ms
         </text>
 
@@ -126,8 +132,8 @@ export function WaveformPlot({
             d={buildPath(s.values)}
             fill="none"
             stroke={s.color}
-            strokeWidth={1.8}
-            strokeDasharray={s.dashed ? '4 2' : undefined}
+            strokeWidth={2}
+            strokeDasharray={s.dashed ? '4 3' : undefined}
           />
         ))}
       </svg>

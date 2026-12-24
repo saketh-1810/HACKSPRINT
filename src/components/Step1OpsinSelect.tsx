@@ -34,48 +34,59 @@ export function Step1OpsinSelect({ selectedOpsin, onSelectOpsin }: Step1OpsinSel
 
   return (
     <section className="ov-panel" aria-label="Step 1 Choose Light Sensor">
-      <h2>Step 1 — Choose a Light Sensor</h2>
-      <p className="ov-muted">
-        Pick which light-sensitive protein you want to simulate in the eye cells.
-      </p>
+      <div className="ov-section-head">
+        <h2>Step 1 — Choose a Light Sensor</h2>
+        <p>Pick which light-sensitive protein you want to simulate in the eye cells.</p>
+      </div>
 
       <div className="ov-grid-2">
         {opsinIds.map((id) => {
           const spec = OPSIN_SPECS[id];
           const copy = FRIENDLY_COPY[id];
           const isSelected = selectedOpsin === id;
+          const isChrim = id === 'chrimsonr';
+
           return (
-            <div
-              key={id}
-              className="ov-card"
-              style={{
-                borderWidth: isSelected ? 2 : 1,
-                borderColor: isSelected
-                  ? id === 'chr2'
-                    ? 'var(--ov-accent-chr2)'
-                    : 'var(--ov-accent-chrimsonr)'
-                  : 'var(--ov-border)',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <strong>{copy.title}</strong>
-                <span className="ov-badge">{spec.peakWavelengthNm} nm</span>
+            <div key={id} className="ov-open-col">
+              <div className="ov-stack-md">
+                <div className="ov-row-between">
+                  <h3>{copy.title}</h3>
+                  <span className={isChrim ? 'ov-badge ov-badge--secondary' : 'ov-badge'}>
+                    {spec.peakWavelengthNm} nm
+                  </span>
+                </div>
+                <p className="ov-muted" style={{ margin: 0, maxWidth: '52ch' }}>
+                  {copy.summary}
+                </p>
+                <ul className="ov-list">
+                  {copy.bullets.map((b) => (
+                    <li key={b}>
+                      <span className={isChrim ? 'ov-text-secondary ov-mono' : 'ov-text-primary ov-mono'}>
+                        •
+                      </span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="ov-muted" style={{ margin: '8px 0' }}>
-                {copy.summary}
-              </p>
-              <ul style={{ margin: '0 0 12px 18px', padding: 0, fontSize: '0.88rem' }}>
-                {copy.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                className={isSelected ? 'ov-btn ov-btn--primary' : 'ov-btn'}
-                onClick={() => onSelectOpsin(id)}
-              >
-                {isSelected ? 'Selected' : 'Choose'}
-              </button>
+
+              <div>
+                <button
+                  type="button"
+                  className={
+                    isSelected
+                      ? isChrim
+                        ? 'ov-btn ov-btn--secondary-solid'
+                        : 'ov-btn ov-btn--primary'
+                      : isChrim
+                        ? 'ov-btn ov-btn--amber'
+                        : 'ov-btn'
+                  }
+                  onClick={() => onSelectOpsin(id)}
+                >
+                  {isSelected ? '✓ Selected' : 'Choose'}
+                </button>
+              </div>
             </div>
           );
         })}

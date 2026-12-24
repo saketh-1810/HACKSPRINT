@@ -91,13 +91,16 @@ export function Step5And6Vision({
 
   return (
     <section className="ov-panel" aria-label="Steps 5 and 6 Vision Preview">
-      <h2>Steps 5 &amp; 6 — What the Simulated Eye Sees</h2>
-      <p className="ov-muted">
-        Current input: <strong>{inputSourceLabel}</strong>. Try a preset letter, upload an image,
-        or snap a webcam frame to see how it looks after being converted into cell signals.
-      </p>
+      <div className="ov-section-head">
+        <h2>Steps 5 &amp; 6 — What the Simulated Eye Sees</h2>
+        <p>
+          Current input: <strong style={{ color: 'var(--ov-text)' }}>{inputSourceLabel}</strong>.
+          Try a preset letter, upload an image, or snap a webcam frame to see how it looks after
+          being converted into cell signals.
+        </p>
+      </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
+      <div className="ov-row-inline">
         {(['A', 'E', 'T'] as const).map((letter) => (
           <button
             key={letter}
@@ -116,7 +119,13 @@ export function Step5And6Vision({
         <button type="button" className="ov-btn" onClick={() => fileRef.current?.click()}>
           Upload Image
         </button>
-        <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} />
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          style={{ display: 'none' }}
+          onChange={handleImageUpload}
+        />
 
         {!webcamActive ? (
           <button type="button" className="ov-btn" onClick={startWebcam}>
@@ -141,40 +150,40 @@ export function Step5And6Vision({
         playsInline
         style={{
           display: webcamActive ? 'block' : 'none',
-          width: 180,
+          width: 220,
+          borderRadius: 4,
           border: '1px solid var(--ov-border)',
-          marginBottom: 12,
         }}
       />
 
-      <div className="ov-grid-3" style={{ marginBottom: 16 }}>
-        <div className="ov-card">
-          <div className="ov-muted">Error (lower = closer match)</div>
-          <div className="ov-mono" style={{ fontSize: '1.15rem', fontWeight: 700 }}>{result.mse.toFixed(4)}</div>
+      <div className="ov-grid-3">
+        <div className="ov-kpi">
+          <span className="ov-kpi-label">Error (lower = closer match)</span>
+          <span className="ov-kpi-value">{result.mse.toFixed(4)}</span>
         </div>
-        <div className="ov-card">
-          <div className="ov-muted">Similarity (1.0 = exact match)</div>
-          <div className="ov-mono" style={{ fontSize: '1.15rem', fontWeight: 700 }}>{result.ssim.toFixed(4)}</div>
+        <div className="ov-kpi">
+          <span className="ov-kpi-label">Similarity (1.0 = exact match)</span>
+          <span className="ov-kpi-value ov-text-primary">{result.ssim.toFixed(4)}</span>
         </div>
-        <div className="ov-card">
-          <div className="ov-muted">Avg Signals per Pixel</div>
-          <div className="ov-mono" style={{ fontSize: '1.15rem', fontWeight: 700 }}>{result.meanSpikesPerCell}</div>
+        <div className="ov-kpi">
+          <span className="ov-kpi-label">Avg Signals per Pixel</span>
+          <span className="ov-kpi-value">{result.meanSpikesPerCell}</span>
         </div>
       </div>
 
-      <div className="ov-row">
+      <div className="ov-grid-4">
         <GridHeatmap
           title={`1. Input (${result.gridSize}×${result.gridSize})`}
           subtitle="Black & white copy"
           grid={result.inputGrid}
           maxValue={1}
-          cellSize={result.gridSize <= 8 ? 24 : 14}
+          cellSize={result.gridSize <= 8 ? 28 : 16}
         />
         <GridHeatmap
           title="2. Cell Signals"
           subtitle="Signals fired per dot"
           grid={result.spikeCountGrid}
-          cellSize={result.gridSize <= 8 ? 24 : 14}
+          cellSize={result.gridSize <= 8 ? 28 : 16}
           accentColor="cyan"
           showValues={result.gridSize <= 8}
         />
@@ -183,23 +192,23 @@ export function Step5And6Vision({
           subtitle="Estimated perceived view"
           grid={result.reconstructedGrid}
           maxValue={1}
-          cellSize={result.gridSize <= 8 ? 24 : 14}
+          cellSize={result.gridSize <= 8 ? 28 : 16}
         />
         <GridHeatmap
           title="4. LED Panel Preview"
           subtitle="On/off dot pattern"
           grid={result.binaryGrid}
           maxValue={1}
-          cellSize={result.gridSize <= 8 ? 24 : 14}
+          cellSize={result.gridSize <= 8 ? 28 : 16}
           accentColor="led"
         />
       </div>
 
-      <div className="ov-notice" style={{ marginTop: 14 }}>
-        <strong>LED Panel Code (8 bytes, one per row):</strong>{' '}
-        <span className="ov-mono" style={{ fontWeight: 700 }}>
+      <div className="ov-row-between" style={{ padding: '6px 0' }}>
+        <span className="ov-muted">LED Panel Code (8 bytes, one per row):</span>
+        <code className="ov-mono ov-text-primary" style={{ fontSize: '0.95rem', fontWeight: 500 }}>
           {result.matrixHexString}
-        </span>
+        </code>
       </div>
     </section>
   );

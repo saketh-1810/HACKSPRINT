@@ -12,28 +12,30 @@ export function Step4Traces({ biophysics, sweeps }: Step4TracesProps) {
 
   return (
     <section className="ov-panel" aria-label="Step 4 Eye Response Graphs">
-      <h2>Step 4 — How the Eye Cell Responds</h2>
+      <div className="ov-section-head">
+        <h2>Step 4 — How the Eye Cell Responds</h2>
+      </div>
 
-      <div className="ov-grid-3" style={{ marginBottom: 12 }}>
-        <div className="ov-card">
-          <div className="ov-muted">Color Match</div>
-          <div className="ov-mono" style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+      <div className="ov-grid-3">
+        <div className="ov-kpi">
+          <span className="ov-kpi-label">Color Match</span>
+          <span className="ov-kpi-value ov-text-primary">
             {(biophysics.spectralSensitivity * 100).toFixed(0)}%
-          </div>
+          </span>
         </div>
-        <div className="ov-card">
-          <div className="ov-muted">Total Signals Sent</div>
-          <div className="ov-mono" style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+        <div className="ov-kpi">
+          <span className="ov-kpi-label">Total Signals Sent</span>
+          <span className="ov-kpi-value">
             {biophysics.spikeCount} ({biophysics.firingRateHz} Hz)
-          </div>
+          </span>
         </div>
-        <div className="ov-card">
-          <div className="ov-muted">Hardware Difference</div>
-          <div className="ov-mono" style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+        <div className="ov-kpi">
+          <span className="ov-kpi-label">Hardware Difference</span>
+          <span className="ov-kpi-value ov-muted">
             {biophysics.hilDeltaSpikes !== undefined
               ? `${biophysics.hilDeltaSpikes >= 0 ? '+' : ''}${biophysics.hilDeltaSpikes} signals`
               : 'None (simulation only)'}
-          </div>
+          </span>
         </div>
       </div>
 
@@ -41,11 +43,12 @@ export function Step4Traces({ biophysics, sweeps }: Step4TracesProps) {
         <div className="ov-notice ov-notice--pbm">{biophysics.pbmWarning}</div>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <div>
-          <div className="ov-muted" style={{ marginBottom: 4 }}>
-            <strong>1. Light vs. Sensor Open:</strong> Shows when the light flashes on/off (blue)
-            and how wide the light-sensor pore opens in response (orange).
+      <div className="ov-stack-lg">
+        <div className="ov-stack-sm">
+          <div className="ov-muted" style={{ fontSize: '0.84rem' }}>
+            <strong style={{ color: 'var(--ov-text)' }}>1. Light vs. Sensor Open:</strong> Shows
+            when the light flashes on/off (blue) and how wide the light-sensor pore opens in
+            response (amber).
           </div>
           <WaveformPlot
             title="Light Flash & Sensor Opening"
@@ -54,30 +57,31 @@ export function Step4Traces({ biophysics, sweeps }: Step4TracesProps) {
             yMin={0}
             yMax={1.05}
             series={[
-              { label: 'Cmd light', values: biophysics.commandedLight, color: '#888888', dashed: true },
-              { label: 'Eff light', values: biophysics.effectiveLight, color: '#0066cc' },
-              { label: 'Open O(t)', values: biophysics.openState, color: '#cc5500' },
+              { label: 'Cmd light', values: biophysics.commandedLight, color: '#87929A', dashed: true },
+              { label: 'Eff light', values: biophysics.effectiveLight, color: '#38BDF8' },
+              { label: 'Open O(t)', values: biophysics.openState, color: '#FFB95F' },
             ]}
           />
         </div>
 
-        <div>
-          <div className="ov-muted" style={{ marginBottom: 4 }}>
-            <strong>2. Electrical Current:</strong> The tiny flow of electricity entering the eye
-            cell while the sensor is open (dips lower = stronger push).
+        <div className="ov-stack-sm">
+          <div className="ov-muted" style={{ fontSize: '0.84rem' }}>
+            <strong style={{ color: 'var(--ov-text)' }}>2. Electrical Current:</strong> The tiny
+            flow of electricity entering the eye cell while the sensor is open (dips lower =
+            stronger push).
           </div>
           <WaveformPlot
             title="Incoming Cell Current"
             yUnit="pA"
             timeMs={biophysics.timeMs}
-            series={[{ label: 'I_photo', values: biophysics.photocurrentPa, color: '#0088aa' }]}
+            series={[{ label: 'I_photo', values: biophysics.photocurrentPa, color: '#38BDF8' }]}
           />
         </div>
 
-        <div>
-          <div className="ov-muted" style={{ marginBottom: 4 }}>
-            <strong>3. Cell Voltage:</strong> How the cell charges up until it hits its firing
-            threshold, sends a tall signal spike, and resets.
+        <div className="ov-stack-sm">
+          <div className="ov-muted" style={{ fontSize: '0.84rem' }}>
+            <strong style={{ color: 'var(--ov-text)' }}>3. Cell Voltage:</strong> How the cell
+            charges up until it hits its firing threshold, sends a tall signal spike, and resets.
           </div>
           <WaveformPlot
             title="Cell Voltage"
@@ -85,22 +89,22 @@ export function Step4Traces({ biophysics, sweeps }: Step4TracesProps) {
             timeMs={biophysics.timeMs}
             yMin={-78}
             yMax={25}
-            series={[{ label: 'V_m(t)', values: biophysics.membraneVoltageMv, color: '#111111' }]}
+            series={[{ label: 'V_m(t)', values: biophysics.membraneVoltageMv, color: '#E1E2E8' }]}
           />
         </div>
 
-        <div>
-          <div className="ov-muted" style={{ marginBottom: 4 }}>
-            <strong>4. Signal Timeline (Raster):</strong> Each black vertical tick marks one signal
-            sent toward the brain.
+        <div className="ov-stack-sm">
+          <div className="ov-muted" style={{ fontSize: '0.84rem' }}>
+            <strong style={{ color: 'var(--ov-text)' }}>4. Signal Timeline (Raster):</strong> Each
+            blue vertical tick marks one signal sent toward the brain.
           </div>
           <RasterPlot spikeTimesMs={biophysics.spikeTimesMs} durationMs={durationMs} />
         </div>
       </div>
 
-      <h3>Quick Comparison Tests</h3>
-      <div className="ov-grid-3">
-        <div>
+      <div className="ov-stack-md">
+        <h3>Quick Comparison Tests</h3>
+        <div className="ov-grid-3">
           <table className="ov-table">
             <thead>
               <tr>
@@ -112,18 +116,16 @@ export function Step4Traces({ biophysics, sweeps }: Step4TracesProps) {
             <tbody>
               {sweeps.wavelengthSweep.map((pt) => (
                 <tr key={pt.x}>
-                  <td className="ov-mono">
+                  <td className={pt.note ? 'ov-text-secondary' : undefined}>
                     {pt.label} {pt.note ? '*' : ''}
                   </td>
-                  <td className="ov-mono">{(pt.spectralSensitivity * 100).toFixed(0)}%</td>
-                  <td className="ov-mono">{pt.spikeCount}</td>
+                  <td>{(pt.spectralSensitivity * 100).toFixed(0)}%</td>
+                  <td>{pt.spikeCount}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
 
-        <div>
           <table className="ov-table">
             <thead>
               <tr>
@@ -135,16 +137,14 @@ export function Step4Traces({ biophysics, sweeps }: Step4TracesProps) {
             <tbody>
               {sweeps.frequencySweep.map((pt) => (
                 <tr key={pt.x}>
-                  <td className="ov-mono">{pt.label}</td>
-                  <td className="ov-mono">{pt.peakOpenState.toFixed(2)}</td>
-                  <td className="ov-mono">{pt.spikeCount}</td>
+                  <td>{pt.label}</td>
+                  <td>{pt.peakOpenState.toFixed(2)}</td>
+                  <td>{pt.spikeCount}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
 
-        <div>
           <table className="ov-table">
             <thead>
               <tr>
@@ -156,11 +156,11 @@ export function Step4Traces({ biophysics, sweeps }: Step4TracesProps) {
             <tbody>
               {sweeps.expressionSweep.map((pt) => (
                 <tr key={pt.x}>
-                  <td className="ov-mono">
+                  <td className={pt.note ? 'ov-text-error' : undefined}>
                     {pt.label} {pt.note ? '(none)' : ''}
                   </td>
-                  <td className="ov-mono">{pt.peakOpenState.toFixed(2)}</td>
-                  <td className="ov-mono">{pt.spikeCount}</td>
+                  <td>{pt.peakOpenState.toFixed(2)}</td>
+                  <td>{pt.spikeCount}</td>
                 </tr>
               ))}
             </tbody>

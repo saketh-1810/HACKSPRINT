@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { LayoutThemeDrawer } from './components/LayoutThemeDrawer';
 import { Step1OpsinSelect } from './components/Step1OpsinSelect';
 import { Step2Construct } from './components/Step2Construct';
 import { Step3Stimulus } from './components/Step3Stimulus';
@@ -40,6 +41,7 @@ export default function App() {
   const [livePacket, setLivePacket] = useState<TelemetryPacket | null>(null);
   const [customGrid, setCustomGrid] = useState<number[][] | null>(null);
   const [inputSourceLabel, setInputSourceLabel] = useState<string>('Preset "A"');
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const validationIssues = useMemo(() => validateRunConfig(config), [config]);
 
@@ -150,122 +152,146 @@ export default function App() {
     setInputSourceLabel(label);
   };
 
+  const handleReset = () => {
+    setConfig(createDefaultRunConfig());
+    setCustomGrid(null);
+    setLivePacket(null);
+    setInputSourceLabel('Preset "A"');
+  };
+
   const stepIndex = STEPS.findIndex((s) => s.id === activeStep);
+  const modeLabel =
+    config.hardwareMode === 'simulated'
+      ? 'Simulation Only'
+      : config.hardwareMode === 'recorded_hil'
+        ? 'Saved Samples'
+        : 'Live USB';
 
   return (
-    <div className="ov-app">
-      <header className="ov-header">
-        <h1>OptoVision — Vision Restoration Simulator</h1>
-        <div className="ov-muted">
-          Light Sensor: <strong>{config.construct.opsinCds === 'chr2' ? 'ChR2 (Blue)' : 'ChrimsonR (Amber/Red)'}</strong> ·{' '}
-          Light Color: <strong>{config.stimulus.wavelength_nm} nm</strong> ·{' '}
-          Mode: <strong>
-            {config.hardwareMode === 'simulated'
-              ? 'Simulation Only'
-              : config.hardwareMode === 'recorded_hil'
-                ? 'Saved Samples'
-                : 'Live USB'}
-          </strong>
-        </div>
-      </header>
+    <div className="ov-shell">
+      <div className="ov-shell-top">
+        <header className="ov-header">
+          <h1>OptoVision — Vision Restoration Simulator</h1>
+          <p className="ov-status-line">
+            Light Sensor:{' '}
+            <strong
+              className={
+                config.construct.opsinCds === 'chr2' ? 'ov-text-primary' : 'ov-text-secondary'
+              }
+            >
+              {config.construct.opsinCds === 'chr2' ? 'ChR2 (Blue)' : 'ChrimsonR (Amber)'}
+            </strong>{' '}
+            · Light Color:{' '}
+            <span className="ov-mono" style={{ color: 'var(--ov-text)' }}>
+              {config.stimulus.wavelength_nm} nm
+            </span>{' '}
+            · Mode:{' '}
+            <span style={{ color: 'var(--ov-text)' }}>{modeLabel}</span>
+          </p>
+        </header>
 
-      <nav className="ov-step-nav" role="tablist" aria-label="OptoVision steps">
-        {STEPS.map((step) => (
-          <button
-            key={step.id}
-            type="button"
-            role="tab"
-            aria-selected={activeStep === step.id}
-            className="ov-step-tab"
-            onClick={() => setActiveStep(step.id)}
-          >
-            {step.label}
-          </button>
-        ))}
+        <nav className="ov-step-nav" aria-label="Simulation steps">
+          <div className="ov-step-tabs" role="tablist">
+            {STEPS.map((step) => (
+              <button
+                key={step.id}
+                type="button"
+                role="tab"
+                aria-selected={activeStep === step.id}
+                className="ov-step-tab"
+                onClick={() => setActiveStep(step.id)}
+              >
+                {step.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="ov-nav-actions">
+            <button
+              type="button"
+              className="ov-btn ov-btn--sm"
+              onClick={() => setDrawerOpen((v) => !v)}
+            >
+              Layout &amp; Theme
+            </button>
+            <button type="button" className="ov-btn ov-btn--sm" onClick={handleReset}>
+              Reset
+            </button>
+          </div>
+        </nav>
+
+        <main className="ov-main">
+          {activeStep === 1 && (
+            <Step1OpsinSelect
+              selectedOpsin={config.construct.opsinCds}
+              onSelectOpsin={handleSelectOpsin}
+            />
+          )}
+
+          {activeStep === 2 && (
+            <Step2Construct
+              construct={config.construct}
+              summary={constructSummary}
+              onChange={handleConstructChange}
+            />
+          )}
+
+          {activeStep === 3 && (
+            <Step3Stimulus
+              opsinId={config.construct.opsinCds}
+              stimulus={config.stimulus}
+              spectralSensitivity={biophysics.spectralSensitivity}
+              issues={validationIssues}
+              onChange={handleStimulusChange}
+            />
+          )}
+
+          {activeStep === 4 && <Step4Traces biophysics={biophysics} sweeps={sweeps} />}
+
+          {activeStep === 5 && (
+            <Step5And6Vision
+              gridSize={config.construct.gridSize}
+              presetPattern={config.presetPattern ?? 'A'}
+              result={encoderResult}
+              onSelectPreset={handleSelectPreset}
+              onCustomGrid={handleCustomGrid}
+              inputSourceLabel={inputSourceLabel}
+            />
+          )}
+
+          {activeStep === 7 && (
+            <Step7HilBridge
+              hardwareMode={config.hardwareMode}
+              selectedFixtureId={config.selectedFixtureId ?? 'chr2_470nm'}
+              activePacket={activePacket}
+              onChangeMode={handleChangeMode}
+              onSelectFixture={handleSelectFixture}
+              onLivePacket={(pkt) => setLivePacket(pkt)}
+            />
+          )}
+        </main>
+      </div>
+
+      <footer className="ov-footer-nav">
         <button
           type="button"
-          className="ov-btn ov-btn--reset"
-          style={{ marginLeft: 'auto' }}
-          onClick={() => {
-            setConfig(createDefaultRunConfig());
-            setCustomGrid(null);
-            setLivePacket(null);
-            setInputSourceLabel('Preset "A"');
-          }}
+          className="ov-btn"
+          disabled={stepIndex <= 0}
+          onClick={() => setActiveStep(STEPS[stepIndex - 1].id)}
         >
-          Reset
+          ← Previous Step
         </button>
-      </nav>
+        <button
+          type="button"
+          className="ov-btn ov-btn--primary"
+          disabled={stepIndex >= STEPS.length - 1}
+          onClick={() => setActiveStep(STEPS[stepIndex + 1].id)}
+        >
+          Next Step →
+        </button>
+      </footer>
 
-      <main>
-        {activeStep === 1 && (
-          <Step1OpsinSelect
-            selectedOpsin={config.construct.opsinCds}
-            onSelectOpsin={handleSelectOpsin}
-          />
-        )}
-
-        {activeStep === 2 && (
-          <Step2Construct
-            construct={config.construct}
-            summary={constructSummary}
-            onChange={handleConstructChange}
-          />
-        )}
-
-        {activeStep === 3 && (
-          <Step3Stimulus
-            opsinId={config.construct.opsinCds}
-            stimulus={config.stimulus}
-            spectralSensitivity={biophysics.spectralSensitivity}
-            issues={validationIssues}
-            onChange={handleStimulusChange}
-          />
-        )}
-
-        {activeStep === 4 && <Step4Traces biophysics={biophysics} sweeps={sweeps} />}
-
-        {activeStep === 5 && (
-          <Step5And6Vision
-            gridSize={config.construct.gridSize}
-            presetPattern={config.presetPattern ?? 'A'}
-            result={encoderResult}
-            onSelectPreset={handleSelectPreset}
-            onCustomGrid={handleCustomGrid}
-            inputSourceLabel={inputSourceLabel}
-          />
-        )}
-
-        {activeStep === 7 && (
-          <Step7HilBridge
-            hardwareMode={config.hardwareMode}
-            selectedFixtureId={config.selectedFixtureId ?? 'chr2_470nm'}
-            activePacket={activePacket}
-            onChangeMode={handleChangeMode}
-            onSelectFixture={handleSelectFixture}
-            onLivePacket={(pkt) => setLivePacket(pkt)}
-          />
-        )}
-
-        <div className="ov-step-actions">
-          <button
-            type="button"
-            className="ov-btn"
-            disabled={stepIndex <= 0}
-            onClick={() => setActiveStep(STEPS[stepIndex - 1].id)}
-          >
-            ← Previous Step
-          </button>
-          <button
-            type="button"
-            className="ov-btn ov-btn--primary"
-            disabled={stepIndex >= STEPS.length - 1}
-            onClick={() => setActiveStep(STEPS[stepIndex + 1].id)}
-          >
-            Next Step →
-          </button>
-        </div>
-      </main>
+      <LayoutThemeDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   );
 }

@@ -13,7 +13,7 @@ export function GridHeatmap({
   subtitle,
   grid,
   maxValue,
-  cellSize = 24,
+  cellSize = 26,
   accentColor = 'gray',
   showValues = false,
 }: GridHeatmapProps) {
@@ -32,33 +32,43 @@ export function GridHeatmap({
   const colorFor = (v: number) => {
     const norm = Math.max(0, Math.min(1, v / maxVal));
     if (accentColor === 'led') {
-      return v > 0 ? '#cc2200' : '#2a2a2a';
+      return v > 0 ? '#EE442F' : '#161D47';
     }
     if (accentColor === 'cyan') {
-      return `rgba(0, 136, 170, ${0.08 + norm * 0.92})`;
+      return norm > 0 ? `rgba(56, 189, 248, ${(0.12 + norm * 0.82).toFixed(2)})` : 'rgba(255, 255, 255, 0.04)';
     }
     if (accentColor === 'amber') {
-      return `rgba(204, 85, 0, ${0.08 + norm * 0.92})`;
+      return norm > 0 ? `rgba(255, 185, 95, ${(0.12 + norm * 0.82).toFixed(2)})` : 'rgba(255, 255, 255, 0.04)';
     }
-    const shade = Math.round(245 - norm * 225);
-    return `rgb(${shade}, ${shade}, ${shade})`;
+    return norm > 0 ? `rgba(225, 226, 232, ${(0.12 + norm * 0.88).toFixed(2)})` : '#161D47';
+  };
+
+  const textColorFor = (v: number) => {
+    const norm = Math.max(0, Math.min(1, v / maxVal));
+    if (accentColor === 'cyan' || accentColor === 'amber') {
+      return norm > 0.55 ? '#001E2C' : '#E1E2E8';
+    }
+    return norm > 0.55 ? '#070B1E' : '#BDC8D1';
   };
 
   return (
-    <div>
-      <div style={{ fontWeight: 600, fontSize: '0.88rem', marginBottom: 2 }}>{title}</div>
-      {subtitle && (
-        <div className="ov-muted" style={{ fontSize: '0.78rem', marginBottom: 6 }}>
-          {subtitle}
-        </div>
-      )}
-      <div className="ov-svg-wrap" style={{ display: 'inline-block' }}>
+    <div className="ov-stack-sm">
+      <div>
+        <div style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--ov-text)' }}>{title}</div>
+        {subtitle && (
+          <div className="ov-muted" style={{ fontSize: '0.78rem' }}>
+            {subtitle}
+          </div>
+        )}
+      </div>
+      <div className="ov-svg-wrap" style={{ padding: 8 }}>
         <svg
           width={cols * cellSize}
           height={rows * cellSize}
           viewBox={`0 0 ${cols * cellSize} ${rows * cellSize}`}
           role="img"
           aria-label={title}
+          style={{ width: '100%', aspectRatio: '1 / 1' }}
         >
           {grid.map((row, r) =>
             row.map((val, c) => (
@@ -66,21 +76,21 @@ export function GridHeatmap({
                 <rect
                   x={c * cellSize}
                   y={r * cellSize}
-                  width={cellSize - 1}
-                  height={cellSize - 1}
+                  width={cellSize - 2}
+                  height={cellSize - 2}
+                  rx={2}
                   fill={colorFor(val)}
-                  stroke="#ddd"
-                  strokeWidth={0.5}
                 >
                   <title>{`(${r},${c}): ${val}`}</title>
                 </rect>
-                {showValues && cellSize >= 22 && (
+                {showValues && cellSize >= 20 && (
                   <text
-                    x={c * cellSize + cellSize / 2}
-                    y={r * cellSize + cellSize / 2 + 3}
+                    x={c * cellSize + (cellSize - 2) / 2}
+                    y={r * cellSize + (cellSize - 2) / 2 + 3.5}
                     fontSize={9}
                     textAnchor="middle"
-                    fill={val / maxVal > 0.55 ? '#fff' : '#111'}
+                    fill={textColorFor(val)}
+                    fontFamily="Source Code Pro, monospace"
                   >
                     {Number.isInteger(val) ? val : val.toFixed(1)}
                   </text>
