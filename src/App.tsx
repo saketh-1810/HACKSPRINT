@@ -133,13 +133,24 @@ export default function App() {
     setConfig((prev) => ({ ...prev, stimulus }));
   };
 
+  const syncFixtureOpsin = (fixtureId: string, prevOpsin: OpsinId): OpsinId => {
+    if (fixtureId === 'chrimsonr_590nm') return 'chrimsonr';
+    if (fixtureId === 'chr2_470nm') return 'chr2';
+    return prevOpsin;
+  };
+
   const handleChangeMode = (hardwareMode: HardwareMode) => {
     setConfig((prev) => {
       if (hardwareMode === 'recorded_hil') {
-        const pkt = getFixtureById(prev.selectedFixtureId ?? 'chr2_470nm').packet;
+        const id = prev.selectedFixtureId ?? 'chr2_470nm';
+        const pkt = getFixtureById(id).packet;
         return {
           ...prev,
           hardwareMode,
+          construct: {
+            ...prev.construct,
+            opsinCds: syncFixtureOpsin(id, prev.construct.opsinCds),
+          },
           stimulus: {
             ...prev.stimulus,
             wavelength_nm: pkt.wavelength_nm,
@@ -157,6 +168,10 @@ export default function App() {
     setConfig((prev) => ({
       ...prev,
       selectedFixtureId: fixtureId,
+      construct: {
+        ...prev.construct,
+        opsinCds: syncFixtureOpsin(fixtureId, prev.construct.opsinCds),
+      },
       stimulus: {
         ...prev.stimulus,
         wavelength_nm: pkt.wavelength_nm,
@@ -196,23 +211,38 @@ export default function App() {
     <div className="ov-shell">
       <div className="ov-shell-top">
         <header className="ov-header">
-          <h1>OptoVision — Vision Restoration Simulator</h1>
-          <p className="ov-status-line">
-            Light Sensor:{' '}
-            <strong
-              className={
-                config.construct.opsinCds === 'chr2' ? 'ov-text-primary' : 'ov-text-secondary'
-              }
+          <div className="ov-header-title">
+            <h1>OptoVision — Vision Restoration Simulator</h1>
+            <p className="ov-status-line">
+              Light Sensor:{' '}
+              <strong
+                className={
+                  config.construct.opsinCds === 'chr2' ? 'ov-text-primary' : 'ov-text-secondary'
+                }
+              >
+                {config.construct.opsinCds === 'chr2' ? 'ChR2 (Blue)' : 'ChrimsonR (Amber)'}
+              </strong>{' '}
+              · Light Color:{' '}
+              <span className="ov-mono" style={{ color: 'var(--ov-text)' }}>
+                {config.stimulus.wavelength_nm} nm
+              </span>{' '}
+              · Mode:{' '}
+              <span style={{ color: 'var(--ov-text)' }}>{modeLabel}</span>
+            </p>
+          </div>
+
+          <div className="ov-nav-actions">
+            <button
+              type="button"
+              className="ov-btn ov-btn--sm"
+              onClick={() => setDrawerOpen((v) => !v)}
             >
-              {config.construct.opsinCds === 'chr2' ? 'ChR2 (Blue)' : 'ChrimsonR (Amber)'}
-            </strong>{' '}
-            · Light Color:{' '}
-            <span className="ov-mono" style={{ color: 'var(--ov-text)' }}>
-              {config.stimulus.wavelength_nm} nm
-            </span>{' '}
-            · Mode:{' '}
-            <span style={{ color: 'var(--ov-text)' }}>{modeLabel}</span>
-          </p>
+              Layout &amp; Theme
+            </button>
+            <button type="button" className="ov-btn ov-btn--sm" onClick={handleReset}>
+              Reset
+            </button>
+          </div>
         </header>
 
         <nav className="ov-step-nav" aria-label="Simulation steps">
@@ -229,19 +259,6 @@ export default function App() {
                 {step.label}
               </button>
             ))}
-          </div>
-
-          <div className="ov-nav-actions">
-            <button
-              type="button"
-              className="ov-btn ov-btn--sm"
-              onClick={() => setDrawerOpen((v) => !v)}
-            >
-              Layout &amp; Theme
-            </button>
-            <button type="button" className="ov-btn ov-btn--sm" onClick={handleReset}>
-              Reset
-            </button>
           </div>
         </nav>
 

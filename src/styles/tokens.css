@@ -97,6 +97,14 @@ body {
 /* Header */
 .ov-header {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ov-space-md);
+}
+
+.ov-header-title {
+  display: flex;
   flex-direction: column;
   gap: var(--ov-space-xs);
 }
