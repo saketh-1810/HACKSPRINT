@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { LayoutThemeDrawer } from './components/LayoutThemeDrawer';
 import { Step1OpsinSelect } from './components/Step1OpsinSelect';
 import { Step2Construct } from './components/Step2Construct';
 import { Step3Stimulus } from './components/Step3Stimulus';
@@ -41,7 +40,6 @@ export default function App() {
   const [livePacket, setLivePacket] = useState<TelemetryPacket | null>(null);
   const [customGrid, setCustomGrid] = useState<number[][] | null>(null);
   const [inputSourceLabel, setInputSourceLabel] = useState<string>('Preset "A"');
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const validationIssues = useMemo(() => validateRunConfig(config), [config]);
 
@@ -224,13 +222,6 @@ export default function App() {
           </div>
 
           <div className="ov-nav-actions">
-            <button
-              type="button"
-              className="ov-btn ov-btn--sm"
-              onClick={() => setDrawerOpen((v) => !v)}
-            >
-              Layout &amp; Theme
-            </button>
             <button type="button" className="ov-btn ov-btn--sm" onClick={handleReset}>
               Reset
             </button>
@@ -324,8 +315,6 @@ export default function App() {
           Next Step →
         </button>
       </footer>
-
-      <LayoutThemeDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   );
 }
